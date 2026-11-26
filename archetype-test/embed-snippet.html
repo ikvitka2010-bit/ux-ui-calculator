@@ -1,0 +1,35 @@
+<!--
+  Код для вставки тесту на будь-яку сторінку сайту (Tilda: блок T123 «HTML-код»,
+  WordPress: блок «Довільний HTML», Webflow: Embed, Wix: «Вставити код»).
+
+  1. Завантажте archetype-test/index.html на свій хостинг / домен,
+     наприклад https://katyabers.com/archetype-test/
+  2. Замініть TEST_URL нижче на цю адресу.
+  3. Параметр ?from=home або ?from=method визначає, куди веде кнопка «← Вийти».
+     Мову можна задати через #ua, #ru або #en в кінці адреси.
+-->
+<div id="archetype-test-wrap" style="width:100%;max-width:1040px;margin:0 auto;">
+  <iframe
+    id="archetype-test"
+    src="https://YOUR-DOMAIN/archetype-test/?from=method#ua"
+    title="Тест: Який архетип керує твоїм життям зараз?"
+    loading="lazy"
+    style="display:block;width:100%;height:900px;border:0;background:#e5e9e1;"
+    allow="clipboard-write"
+  ></iframe>
+</div>
+<script>
+  (function () {
+    var frame = document.getElementById('archetype-test');
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.type === 'archetype-test:height') {
+        frame.style.height = Math.max(600, e.data.height) + 'px';
+      }
+      if (e.data.type === 'archetype-test:scrollTop') {
+        var top = frame.getBoundingClientRect().top + window.pageYOffset - 16;
+        if (window.pageYOffset > top) window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  })();
+</script>
